@@ -44,7 +44,7 @@
       var rv = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } });
       }, { rootMargin: "0px 0px -6% 0px" });
-      $$(".case, .pub, .timeline li, .head, .pitch, .skill-group, .more article, .side .card, .panel").forEach(function (el) {
+      $$(".case, .row, .head, .also li, .facts").forEach(function (el) {
         if (el.hidden) return;
         el.classList.add("reveal"); rv.observe(el);
       });
@@ -62,11 +62,9 @@
       g.setAttribute("class", "pad");
       var r = document.createElementNS(NS, "rect");
       r.setAttribute("x", cx - 22); r.setAttribute("y", 142); r.setAttribute("width", 44); r.setAttribute("height", 26); r.setAttribute("rx", 6);
-      var t = document.createElementNS(NS, "text");
-      t.setAttribute("x", cx); t.setAttribute("y", 84); t.textContent = "pad " + (i + 1);
       var k = document.createElementNS(NS, "path");
-      k.setAttribute("class", "tick"); k.setAttribute("d", "M" + (cx - 7) + " 236l5 5 9-10");
-      g.appendChild(r); g.appendChild(t); g.appendChild(k); padsG.appendChild(g);
+      k.setAttribute("class", "tick"); k.setAttribute("d", "M" + (cx - 7) + " 232l5 5 9-10");
+      g.appendChild(r); g.appendChild(k); padsG.appendChild(g);
       pads.push({ g: g, cx: cx, state: "" });
     }
     var two = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -106,7 +104,7 @@
   /* ---------- DyGRAV gate diagram ---------- */
   (function gate() {
     var svg = $("svg.gate"); if (!svg) return;
-    var exps = $$(".g-exp", svg), wires = $$(".g-wire.w", svg), seq = [0, 1, 2, 1], step = 0;
+    var exps = $$(".g-exp", svg), wires = $$(".g-wire", svg), seq = [0, 1, 2, 1], step = 0;
     function show(i) {
       exps.forEach(function (e) { e.classList.toggle("on", +e.dataset.i === i); });
       wires.forEach(function (w) { w.classList.toggle("on", +w.dataset.i === i); });
@@ -119,14 +117,15 @@
   /* ---------- role selector ---------- */
   (function roles() {
     var cases = $("#cases"); if (!cases) return;
-    var DEFAULT = ["ev", "dygrav", "tox", "canids", "fids", "letters", "control"];
+    var DEFAULT = ["ev", "rag", "dygrav", "tox", "letters", "canids", "fids", "control"];
     var RELEVANT = {
       all: [],
-      security: ["ev", "canids", "fids"],
-      ml: ["dygrav", "tox", "letters", "control"],
-      research: ["ev", "dygrav", "tox", "canids"],
+      security: ["ev", "canids", "fids", "rag"],
+      ml: ["rag", "letters", "dygrav", "tox"],
+      research: ["dygrav", "ev", "tox", "canids"],
       software: ["control", "dygrav", "letters", "fids"]
     };
+    var skillRows = $("#skillRows"), skillOrder = skillRows ? $$(".row", skillRows) : [];
     var LABEL = { security: "security", ml: "ML / AI", research: "research", software: "software" };
     var buttons = $$(".fit .seg button"), byId = {};
     $$(".case", cases).forEach(function (c) { byId[c.dataset.case] = c; });
@@ -142,11 +141,9 @@
         var tag = document.createElement("span"); tag.className = "rel"; tag.textContent = "Relevant";
         $(".case-meta", byId[id]).appendChild(tag);
       });
-      $$(".skill-group").forEach(function (g) {
-        var on = role !== "all" && g.dataset.roles.split(" ").indexOf(role) >= 0;
-        g.classList.toggle("is-relevant", on);
-        if (on) { var tag = document.createElement("span"); tag.className = "rel"; tag.textContent = "Most relevant"; g.insertBefore(tag, g.firstChild); }
-      });
+      // skills: matching groups move to the top, the rest keep their order
+      var match = function (r) { return role !== "all" && r.dataset.roles.split(" ").indexOf(role) >= 0; };
+      skillOrder.filter(match).concat(skillOrder.filter(function (r) { return !match(r); })).forEach(function (r) { skillRows.appendChild(r); });
       var subject = "Summer 2027 internship" + (role !== "all" ? " (" + LABEL[role] + ")" : "");
       $$("a[data-mail]").forEach(function (a) { a.href = "mailto:w10120702@usm.edu?subject=" + encodeURIComponent(subject); });
       root.dataset.role = role;

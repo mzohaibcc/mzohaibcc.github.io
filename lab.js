@@ -284,4 +284,78 @@
     });
     newKeys();
   })();
+
+  /* ---------- CAN bus attack lab ---------- */
+  (function can() {
+    var rowsEl = $("#canRows"); if (!rowsEl) return;
+    var panel = $("#panel-can"), what = $("#canWhat"), pauseBtn = $("#canPause");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var WINDOW = 1500, FPS = 1500, TICK = 350, TARGET = 0x1a4, SCALE = 25;
+    var mode = "normal", paused = reduce, ids = [], counts = {}, last = [];
+    var TAG = { dos: "flood", fuzzy: "fuzzed", spoof: "spoofed" };
+    var TEXT = {
+      normal: ["Normal traffic.", " Hundreds of different IDs take turns and no single one dominates. All three meters stay near zero."],
+      dos: ["DoS flood.", " The attacker spams ID 0x000. On a CAN bus the lowest ID always wins the right to send, so real messages are pushed back."],
+      fuzzy: ["Fuzzing.", " Random IDs with random data, including IDs no real component uses, sent to provoke unexpected behaviour."],
+      spoof: ["Spoofing.", " The attacker sends frames under a real component's ID (0x1A4 here) with altered data, to impersonate it."]
+    };
+    var rnd = function (n) { return Math.floor(Math.random() * n); };
+    var hx = function (n, w) { var s = n.toString(16).toUpperCase(); while (s.length < w) s = "0" + s; return s; };
+
+    // Port of gen_stream() from the research code: random 9-bit IDs and payloads at about 1,500 frames a second.
+    // dos: 15% of frames get ID 0. fuzzy: 20% get a random 11-bit ID and payload. spoof: 10% reuse one ID with byte 0 shifted.
+    function frame() {
+      var f = { id: rnd(512), d: [], dt: -Math.log(1 - Math.random()) * (1000 / FPS), alt: false }, i, r = Math.random();
+      for (i = 0; i < 8; i++) f.d.push(rnd(256));
+      if (mode === "dos" && r < 0.15) { f.id = 0; f.alt = true; }
+      else if (mode === "fuzzy" && r < 0.20) { f.id = rnd(2048); for (i = 0; i < 8; i++) f.d[i] = rnd(256); f.alt = true; }
+      else if (mode === "spoof" && r < 0.10) { f.id = TARGET; f.d[0] = (f.d[0] + 120) % 256; f.alt = true; }
+      return f;
+    }
+    function generate(n) {
+      for (var k = 0; k < n; k++) {
+        var f = frame();
+        ids.push(f.id); counts[f.id] = (counts[f.id] || 0) + 1;
+        if (ids.length > WINDOW) { var old = ids.shift(); if (--counts[old] === 0) delete counts[old]; }
+        last.push(f); if (last.length > 8) last.shift();
+      }
+    }
+    function stats() {
+      var top = 0, range = 0, k;
+      for (k in counts) { if (counts[k] > top) top = counts[k]; if (+k >= 512) range += counts[k]; }
+      var n = ids.length || 1;
+      return { zero: (counts[0] || 0) / n * 100, range: range / n * 100, top: top / n * 100 };
+    }
+    function render() {
+      rowsEl.textContent = "";
+      last.forEach(function (f) {
+        var p = html("p", f.alt ? "atk tagged" : "");
+        if (f.alt) p.dataset.tag = TAG[mode] || "altered";
+        p.appendChild(html("b", "", "0x" + hx(f.id, 3)));
+        p.appendChild(html("span", "", f.d.map(function (b) { return hx(b, 2); }).join(" ")));
+        p.appendChild(html("i", "", f.dt.toFixed(1) + " ms"));
+        rowsEl.appendChild(p);
+      });
+      var s = stats();
+      $$("#canMeters .meter").forEach(function (m) {
+        var v = s[m.dataset.k];
+        $("b", m).textContent = v.toFixed(1) + "%";
+        $("i", m).style.width = Math.min(100, v / SCALE * 100) + "%";
+      });
+    }
+    function setMode(m) {
+      mode = m; ids = []; counts = {}; last = [];
+      $$("#canMode button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === m); });
+      what.textContent = ""; what.appendChild(html("b", "", TEXT[m][0])); what.appendChild(document.createTextNode(TEXT[m][1]));
+      generate(WINDOW); render();
+    }
+    $$("#canMode button").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
+    function syncPause() { pauseBtn.textContent = paused ? "Play" : "Pause"; pauseBtn.setAttribute("aria-pressed", paused); }
+    pauseBtn.addEventListener("click", function () { paused = !paused; syncPause(); });
+    syncPause(); setMode("normal");
+    setInterval(function () {
+      if (paused || panel.hidden || document.hidden) return;
+      generate(Math.round(FPS * TICK / 1000)); render();
+    }, TICK);
+  })();
 })();
