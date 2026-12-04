@@ -3,18 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zohaib Chaudhary · Security & AI Researcher</title>
-<meta name="description" content="Muhammad Zohaib Chaudhary is a Ph.D. student in Computer Science at the University of Southern Mississippi, researching authentication for EV charging, intrusion detection, and applied AI.">
+<title>Zohaib Chaudhary · Security & AI researcher, open to Summer 2027 internships</title>
+<meta name="description" content="Muhammad Zohaib Chaudhary is a Ph.D. student in Computer Science at the University of Southern Mississippi. He designs authentication for EV charging, builds intrusion detection for vehicle and IoT networks, and stress-tests AI systems. Open to Summer 2027 internships.">
 <meta name="author" content="Muhammad Zohaib Chaudhary">
+<link rel="canonical" href="https://mzohaibcc.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Zohaib Chaudhary · Security & AI Researcher">
-<meta property="og:description" content="Ph.D. student in Computer Science at Southern Miss. Authentication for EV charging, intrusion detection, applied AI.">
+<meta property="og:title" content="Zohaib Chaudhary · Security & AI researcher">
+<meta property="og:description" content="Ph.D. student at Southern Miss. EV-charging authentication, intrusion detection, trustworthy AI. Three peer-reviewed papers in 2026, with live demos of the work.">
 <meta property="og:url" content="https://mzohaibcc.github.io/">
-<meta name="theme-color" content="#0b1020">
+<meta property="og:image" content="https://mzohaibcc.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SpaceGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
   try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Zohaib Chaudhary",
+  "alternateName": "Zohaib Chaudhary",
+  "url": "https://mzohaibcc.github.io/",
+  "email": "mailto:w10120702@usm.edu",
+  "jobTitle": "Ph.D. student and Graduate Research Assistant",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Southern Mississippi" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Southern Mississippi" },
+  "knowsAbout": ["Network security", "Authentication protocols", "Intrusion detection", "Machine learning", "LLM security"],
+  "sameAs": ["https://github.com/mzohaibcc", "https://www.linkedin.com/in/zohaib-chaudhary-984260274"]
+}
 </script>
 </head>
 <body>
@@ -22,21 +42,22 @@
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Home"><span class="mono">ZC</span><span class="brand-name">Zohaib Chaudhary</span></a>
+    <a class="brand" href="#top" aria-label="Zohaib Chaudhary, home"><span class="mono-mark" aria-hidden="true">ZC</span><span class="brand-name">Zohaib Chaudhary</span></a>
     <nav aria-label="Sections">
       <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
       <ul id="menu">
-        <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#lab">Live demos</a></li>
+        <li><a href="#papers">Papers</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <button class="theme-btn" aria-label="Toggle dark mode" title="Toggle theme">
+    <a class="btn small volt nav-cv" href="Zohaib_Chaudhary_CV.pdf" download>CV</a>
+    <button class="theme-btn" aria-label="Switch between light and dark" title="Switch theme">
       <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
     </button>
@@ -44,73 +65,381 @@
 </header>
 
 <main id="main">
-<section class="hero">
+
+<!-- ============ HERO ============ -->
+<section class="hero stage">
   <div class="wrap hero-in">
     <div class="hero-text">
-      <p class="avail"><span class="dot" aria-hidden="true"></span> Open to Summer 2027 internships</p>
-      <h1>Muhammad Zohaib Chaudhary</h1>
-      <p class="role">Ph.D. student in Computer Science · Security, privacy &amp; applied AI</p>
-      <p class="lede">I design and test authentication protocols for electric-vehicle charging, build deep-learning intrusion detection for vehicle and IoT networks, and evaluate how AI systems hold up under attack. I work in the SPEN Lab at the University of Southern Mississippi with Dr. Ahmed Sherif.</p>
+      <p class="avail"><span class="dot" aria-hidden="true"></span>Open to Summer 2027 internships</p>
+      <p class="eyebrow">Muhammad Zohaib Chaudhary · Ph.D. student, Computer Science · Southern Miss</p>
+      <h1>Zohaib Chaudhary</h1>
+      <p class="statement">I design <mark>authentication for EV charging</mark>, build <mark>intrusion detection</mark> for vehicle and IoT networks, and <mark>stress-test AI systems</mark>.</p>
+      <p class="sub">Three peer-reviewed papers in 2026, a 4.0 Ph.D. GPA, and research you can run in your browser a little further down this page.</p>
       <div class="cta">
-        <a class="btn primary" href="mailto:w10120702@usm.edu">
+        <a class="btn volt" href="Zohaib_Chaudhary_CV.pdf" download>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download CV</a>
+        <a class="btn ghost" data-mail href="mailto:w10120702@usm.edu?subject=Summer%202027%20internship">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Email me</a>
-        <a class="btn" href="https://github.com/mzohaibcc" rel="noopener">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/zohaib-chaudhary-984260274" rel="noopener">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        <a class="btn ghost icon" href="https://github.com/mzohaibcc" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+        <a class="btn ghost icon" href="https://www.linkedin.com/in/zohaib-chaudhary-984260274" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
       </div>
     </div>
-    <aside class="hero-card" aria-label="At a glance">
-      <div class="avatar" aria-hidden="true">ZC</div>
-      <dl class="stats">
-        <div><dt>4.0</dt><dd>Ph.D. GPA</dd></div>
-        <div><dt>3</dt><dd>peer-reviewed papers, 2026</dd></div>
-        <div><dt>53</dt><dd>papers in my EV-charging auth review</dd></div>
-        <div><dt>35</dt><dd>students taught as instructor of record</dd></div>
-      </dl>
-      <p class="loc"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Hattiesburg, Mississippi · open to remote</p>
-    </aside>
+
+    <figure class="lane" aria-label="Animation: a car drives over eight charging pads and each one verifies it. One pad loses a packet, retries and then verifies.">
+      <div class="lane-top"><span class="live"><i></i>simulation</span><span>dynamic wireless charging lane</span></div>
+      <svg id="laneSvg" viewBox="0 62 520 196" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="roadG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#141a24"/><stop offset="1" stop-color="#0d1219"/></linearGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="96" width="520" height="118" rx="10" fill="url(#roadG)"/>
+        <path d="M0 110h520M0 200h520" stroke="#263041" stroke-width="2"/>
+        <path d="M10 155h500" stroke="#2c3748" stroke-width="2" stroke-dasharray="14 14"/>
+        <g id="pads"></g>
+        <g id="car" transform="translate(-90 136)">
+          <rect x="0" y="0" width="74" height="38" rx="11" fill="#e9edf3"/>
+          <rect x="44" y="5" width="16" height="28" rx="5" fill="#0d1219" opacity=".8"/>
+          <rect x="12" y="6" width="10" height="26" rx="4" fill="#0d1219" opacity=".55"/>
+          <rect x="70" y="5" width="4" height="8" rx="2" fill="#c6f24e"/><rect x="70" y="25" width="4" height="8" rx="2" fill="#c6f24e"/>
+        </g>
+      </svg>
+      <div class="lane-log" aria-hidden="true"><span id="laneLog">pad 01 · response verified</span><span id="laneCount">0 / 8 verified</span></div>
+      <figcaption>The problem I work on: a moving car has to prove itself to every charging pad it crosses, in milliseconds, even when packets are lost.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <dl class="proof">
+      <div><dt>3</dt><dd>peer-reviewed papers in 2026<br><span>1 journal · 2 conferences</span></dd></div>
+      <div><dt>4.0</dt><dd>Ph.D. GPA<br><span>Computer Science, USM</span></dd></div>
+      <div><dt>53</dt><dd>papers classified<br><span>in my first-author review</span></dd></div>
+      <div><dt>35</dt><dd>students taught<br><span>as sole instructor of record</span></dd></div>
+    </dl>
   </div>
 </section>
 
-<section id="research" class="section">
+<!-- ============ ROLE FIT ============ -->
+<section class="section fit" id="fit" aria-labelledby="fit-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">01 · Research</p><h2>What I work on</h2></div>
-    <div class="grid g2">
-      <article class="card area">
-        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
-        <h3>Authentication for EV charging</h3>
-        <p>My Ph.D. focus. I first-authored a review of 53 EV-charging authentication papers that classifies schemes by charging interface (four types) and authentication family (four families), and maps where they keep failing on security, privacy and deployment.</p>
-        <ul class="ticks">
-          <li><b>EVDC-Lite</b>: a loss-resilient authentication protocol for dynamic wireless charging, built against 7 security requirements. Benchmarked on Keycloak, Envoy and PostgreSQL containers at <b>125 / 131 ms</b> P50 / P95.</li>
-          <li>Chebyshev chaotic-map key generation with O(n) batch and O(1) random access: <b>0.25 ms</b> for 800 keys on an Apple M4, <b>14.35 ms</b> on a Raspberry Pi 3B+.</li>
-        </ul>
-      </article>
-      <article class="card area">
-        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg></div>
-        <h3>Intrusion detection for vehicles &amp; IoT</h3>
-        <p>Deep-learning detection for in-vehicle CAN networks using steganography-based features (CAN-IDS, SEDE 2026). I also built a federated intrusion detection system for IoT that keeps edge updates private with Paillier homomorphic encryption.</p>
-      </article>
-      <article class="card area">
-        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1 0-6h1V7a4 4 0 0 1 4-4z"/></svg></div>
-        <h3>Applied AI &amp; LLM safety</h3>
-        <p>Retrieval-augmented QA with adversarial evaluation: prompt injection, jailbreaks, unsafe tool use and guardrail benchmarking. I also co-authored DyGRAV, a cost-aware multi-expert agent for vision-language navigation.</p>
-      </article>
-      <article class="card area">
-        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></div>
-        <h3>AI for health</h3>
-        <p>A survey of 40 lung-cancer detection studies across X-ray, CT, whole-slide and PET/CT imaging, plus HealSole, a smart-insole platform for physiological monitoring and ankle rehabilitation.</p>
-      </article>
+    <div class="fit-head">
+      <div>
+        <p class="kicker"><i></i>Start here</p>
+        <h2 id="fit-h">What are you hiring for?</h2>
+        <p class="fit-note">Pick a role and the most relevant work moves to the top. Nothing is hidden either way.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Choose a role">
+        <button type="button" data-role="all" aria-pressed="true">Everything</button>
+        <button type="button" data-role="security" aria-pressed="false">Security</button>
+        <button type="button" data-role="ml" aria-pressed="false">ML / AI</button>
+        <button type="button" data-role="research" aria-pressed="false">Research</button>
+        <button type="button" data-role="software" aria-pressed="false">Software</button>
+      </div>
+    </div>
+
+    <div class="pitch" data-pitch="all">
+      <div class="three">
+        <div><h3>Security</h3><p>I design authentication protocols and test how they hold up. EVDC-Lite for EV charging runs at 125 ms P50, CAN-IDS defends in-vehicle networks, and I taught a university course on secure software.</p></div>
+        <div><h3>ML &amp; AI</h3><p>I train, evaluate and attack models: a journal paper on vision-language navigation, a 144-model study of calibration, retrieval systems, and red-team evaluations of them.</p></div>
+        <div><h3>Research &amp; teaching</h3><p>Three peer-reviewed papers in 2026 and a first-author review of 53 papers in preparation. Sole instructor for 35 students, and a CRA research mentor.</p></div>
+      </div>
+    </div>
+
+    <div class="pitch" data-pitch="security" hidden>
+      <p class="pitch-lead">Security is my main field: I design protocols, study how they fail, and have taught others to write safer code.</p>
+      <ul class="proofs">
+        <li>Designed <b>EVDC-Lite</b>, a loss-resilient authentication protocol for dynamic wireless EV charging, against seven security requirements. Measured at <b>125 / 131 ms</b> P50 / P95 on a Keycloak, Envoy and PostgreSQL testbed.</li>
+        <li>Co-authored <b>CAN-IDS</b> (SEDE 2026), a deep-learning intrusion detection system for in-vehicle CAN networks.</li>
+        <li>Built <b>FIDS-PHE</b>: federated intrusion detection for IoT where model updates stay encrypted with Paillier.</li>
+        <li><b>Sole instructor</b> for CSC 327 Secure Software Development: buffer overflows, race conditions, static and dynamic analysis, input validation.</li>
+        <li><b>IT &amp; network security intern</b>: firewall rules, incident response, security testing.</li>
+      </ul>
+      <p class="chips"><span>Protocol design</span><span>Scyther</span><span>AVISPA</span><span>Wireshark</span><span>TLS / mTLS</span><span>OAuth 2.0 / OIDC</span><span>Keycloak</span><span>Docker</span><span>Linux</span></p>
+    </div>
+
+    <div class="pitch" data-pitch="ml" hidden>
+      <p class="pitch-lead">I care about whether a model's numbers can be trusted, not only whether they are high.</p>
+      <ul class="proofs">
+        <li>Co-authored <b>DyGRAV</b> (<i>Information</i>, 2026): a learned gate that picks between three experts for vision-language navigation under a compute budget. The PyTorch code is public.</li>
+        <li>Ran a <b>144-model study</b> on Tox21 with paired bootstrap intervals and held-out calibration. Resampling hurt detection, and 84 of the 144 models needed calibration before their probabilities meant anything.</li>
+        <li>Built <b>retrieval systems</b>: a question-answering assistant over 5,314 historical letters, and a RAG pipeline that I attacked with prompt injection and jailbreaks to benchmark its guardrails.</li>
+        <li>Run <b>open models locally</b> with llama.cpp and Ollama, with my own control dashboard and speed benchmarks.</li>
+      </ul>
+      <p class="chips"><span>PyTorch</span><span>scikit-learn</span><span>NumPy</span><span>pandas</span><span>RAG</span><span>LangChain</span><span>Model evaluation</span><span>Calibration</span><span>LLM red-teaming</span></p>
+    </div>
+
+    <div class="pitch" data-pitch="research" hidden>
+      <p class="pitch-lead">I'm a Ph.D. student with a 4.0 GPA in the SPEN Lab, publishing across security, AI and health.</p>
+      <ul class="proofs">
+        <li><b>Three peer-reviewed papers in 2026</b>: DyGRAV (journal), CAN-IDS and HealSole (conferences), plus an arXiv preprint.</li>
+        <li><b>First author</b> of a review that classifies 53 EV-charging authentication papers by charging interface and authentication family (in preparation).</li>
+        <li><b>Careful with evidence</b>: paired bootstrap intervals, held-out calibration sets, scaffold splits, and limits stated plainly in the write-up.</li>
+        <li><b>Graduate Research Mentor</b> in CRA's UR2PhD program, with CRA mentor training completed.</li>
+      </ul>
+      <p class="chips"><span>Experimental design</span><span>Benchmarking</span><span>Formal security analysis</span><span>Literature synthesis</span><span>Technical writing</span><span>LaTeX</span></p>
+    </div>
+
+    <div class="pitch" data-pitch="software" hidden>
+      <p class="pitch-lead">I ship working software around my research: testbeds, pipelines, dashboards and websites.</p>
+      <ul class="proofs">
+        <li>A <b>containerised protocol testbed</b> with Keycloak, Envoy and PostgreSQL for latency benchmarking.</li>
+        <li>The <b>DyGRAV codebase</b>: training and evaluation command-line tools, Hydra configs, tests and CI.</li>
+        <li>Built the <b>SPEN Lab website</b> and maintained it over 92 commits.</li>
+        <li>A <b>local-LLM control dashboard</b> with passcode login, streaming chat and a companion iPhone app, built with Claude Code.</li>
+      </ul>
+      <p class="chips"><span>Python</span><span>C / C++</span><span>Java</span><span>C#</span><span>JavaScript</span><span>Bash</span><span>Docker</span><span>PostgreSQL</span><span>Git</span><span>Linux</span></p>
     </div>
   </div>
 </section>
 
-<section id="publications" class="section alt">
+<!-- ============ WORK ============ -->
+<section id="work" class="section">
   <div class="wrap">
-    <div class="head"><p class="kicker">02 · Publications</p><h2>Papers</h2></div>
+    <div class="head"><p class="kicker"><i></i>01 · Selected work</p><h2>Things I've built and measured</h2></div>
+
+    <div class="cases" id="cases">
+
+      <article class="case" data-case="ev">
+        <div class="case-text">
+          <p class="case-meta"><span class="badge">Ph.D. research</span>SPEN Lab · advisor Dr. Ahmed Sherif</p>
+          <h3>Authenticating an electric car at every charging pad it drives over</h3>
+          <p class="case-lede">Dynamic wireless charging puts the charger in the road. The car crosses each pad in a fraction of a second, so authentication has to be fast and has to survive lost packets.</p>
+          <dl class="pbr">
+            <div><dt>Built</dt><dd><b>EVDC-Lite</b>, a loss-resilient authentication protocol defined against seven security requirements, and a containerised testbed (Keycloak, Envoy, PostgreSQL) to benchmark how retry policies behave.</dd></div>
+            <div><dt>Also</dt><dd>A Chebyshev chaotic-map key generation scheme with O(n) batch generation and O(1) random-access retrieval, and a first-author review of 53 EV-charging authentication papers.</dd></div>
+          </dl>
+          <p class="chips"><span>Protocol design</span><span>OAuth 2.0 / OIDC</span><span>Keycloak</span><span>Envoy</span><span>mTLS</span><span>Docker</span><span>Raspberry Pi</span></p>
+          <p class="case-links"><span class="muted">Research code, not public</span></p>
+        </div>
+        <div class="case-visual v-tiles">
+          <div class="tile big"><b>125<small>ms</small></b><span>median end-to-end authentication (P50)</span></div>
+          <div class="tile big"><b>131<small>ms</small></b><span>95th percentile (P95)</span></div>
+          <div class="tile"><b>0.25<small>ms</small></b><span>to generate 800 keys on an Apple M4</span></div>
+          <div class="tile"><b>14.35<small>ms</small></b><span>for the same 800 keys on a Raspberry Pi 3B+</span></div>
+        </div>
+      </article>
+
+      <article class="case" data-case="dygrav">
+        <div class="case-text">
+          <p class="case-meta"><span class="badge j">Journal paper</span><i>Information</i> (MDPI), 2026 · second author</p>
+          <h3>DyGRAV: a navigation agent that chooses which expert to consult</h3>
+          <p class="case-lede">Vision-language navigation agents follow instructions like "walk past the sofa and stop at the second door". Asking a large model at every step is slow and costly.</p>
+          <dl class="pbr">
+            <div><dt>Built</dt><dd>A learned gate (Gumbel-Softmax) that selects among three experts, a micro-graph, a VER slice and LLM tools, trained cost-aware with dual ascent so it respects a compute budget.</dd></div>
+            <div><dt>Code</dt><dd>Public repository with R2R and RxR training pipelines, evaluation tools, tests and CI.</dd></div>
+          </dl>
+          <p class="chips"><span>PyTorch</span><span>Lightning</span><span>OpenCLIP</span><span>Hydra</span><span>Vision-language</span></p>
+          <p class="case-links"><a href="https://doi.org/10.3390/info17101030" rel="noopener">Read the paper →</a><a href="https://github.com/mzohaibcc/final_cvpr" rel="noopener">Code →</a></p>
+        </div>
+        <div class="case-visual v-dark">
+          <svg class="gate" viewBox="0 0 440 250" role="img" aria-label="Diagram: an instruction and camera view enter a backbone policy. A learned gate then picks one of three experts (micro-graph, VER slice or LLM tools) before the agent acts.">
+            <g class="g-node"><rect x="10" y="100" width="96" height="50" rx="10"/><text x="58" y="121">Instruction</text><text x="58" y="137">+ camera view</text></g>
+            <g class="g-node"><rect x="130" y="100" width="84" height="50" rx="10"/><text x="172" y="121">Backbone</text><text x="172" y="137">policy</text></g>
+            <g class="g-gate"><path d="M262 92l34 33-34 33-34-33z"/><text x="262" y="129">Gate</text></g>
+            <g class="g-exp" data-i="0"><rect x="322" y="22" width="108" height="46" rx="10"/><text x="376" y="50">Micro-graph</text></g>
+            <g class="g-exp" data-i="1"><rect x="322" y="102" width="108" height="46" rx="10"/><text x="376" y="130">VER slice</text></g>
+            <g class="g-exp" data-i="2"><rect x="322" y="182" width="108" height="46" rx="10"/><text x="376" y="210">LLM tools</text></g>
+            <path class="g-wire" d="M106 125h24M214 125h14"/>
+            <path class="g-wire w" data-i="0" d="M286 115C300 80 304 45 322 45"/>
+            <path class="g-wire w" data-i="1" d="M296 125h26"/>
+            <path class="g-wire w" data-i="2" d="M286 135c14 35 18 70 36 70"/>
+            <text class="g-cap" x="10" y="238">The gate is trained to stay inside a compute budget.</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="case" data-case="tox">
+        <div class="case-text">
+          <p class="case-meta"><span class="badge">Individual study</span>Machine Learning (CSC 606) · Nov 2026</p>
+          <h3>Does class balancing really help a model find rare toxic compounds?</h3>
+          <p class="case-lede">I trained 144 models on Tox21 to test three popular balancing methods on chemical scaffolds the model has never seen, and checked whether the predicted probabilities could still be trusted.</p>
+          <dl class="pbr">
+            <div><dt>Found</dt><dd>Resampling (undersampling, SMOTEENN) hurt detection more often than it helped. Class weights were the only method that did not cost detection.</dd></div>
+            <div><dt>And</dt><dd>Before calibration, <b>84 of 144</b> models gave probabilities worse than simply guessing the base rate. Every one of those was a balanced model. After calibration on a held-out partition, all 144 beat it.</dd></div>
+          </dl>
+          <p class="chips"><span>scikit-learn</span><span>SMOTEENN</span><span>Platt calibration</span><span>Paired bootstrap</span><span>Scaffold splits</span></p>
+          <p class="case-links"><a href="#lab" data-open-demo="tox">Explore the results →</a><a href="https://github.com/mzohaibcc/project606/blob/main/docs/CSC606_Final_Report.pdf" rel="noopener">Full report →</a><a href="https://github.com/mzohaibcc/project606" rel="noopener">Code →</a></p>
+        </div>
+        <div class="case-visual v-units viz-root">
+          <div class="units-head">
+            <p><b id="unitsCount">84 of 144</b> <span id="unitsText">models are worse than guessing the base rate</span></p>
+            <div class="seg small" role="group" aria-label="Show models before or after calibration">
+              <button type="button" data-units="raw" aria-pressed="true">Raw</button>
+              <button type="button" data-units="cal" aria-pressed="false">Calibrated</button>
+            </div>
+          </div>
+          <div class="units" id="units"></div>
+          <p class="units-key"><span><i class="k-bad"></i>worse than the base-rate guess (Brier score)</span><span><i class="k-ok"></i>better</span></p>
+        </div>
+      </article>
+
+      <article class="case" data-case="canids">
+        <div class="case-text">
+          <p class="case-meta"><span class="badge c">Conference paper</span>SEDE 2026 (Springer) · second author</p>
+          <h3>CAN-IDS: spotting attacks on a car's internal network</h3>
+          <p class="case-lede">A car's CAN bus has no built-in authentication, so any device on it can send any message. CAN-IDS is a steganography-based deep-learning intrusion detection system for CAN networks.</p>
+          <p class="chips"><span>Deep learning</span><span>Intrusion detection</span><span>Automotive security</span><span>CAN bus</span></p>
+          <p class="case-links"><a href="#papers">See the citation →</a></p>
+        </div>
+        <div class="case-visual v-dark v-can" aria-hidden="true">
+          <div class="can-head"><span>ID</span><span>DATA</span><span>Δt</span></div>
+          <div class="can-rows">
+            <p><b>0x1A4</b><span>3F 00 A2 10 00 7C 00 01</span><i>0.7 ms</i></p>
+            <p><b>0x0C2</b><span>00 00 5B 91 00 00 FF 10</span><i>0.6 ms</i></p>
+            <p class="atk"><b>0x000</b><span>00 00 00 00 00 00 00 00</span><i>0.1 ms</i></p>
+            <p class="atk"><b>0x000</b><span>00 00 00 00 00 00 00 00</span><i>0.1 ms</i></p>
+            <p><b>0x1F5</b><span>80 14 00 00 2E 00 00 9A</span><i>0.8 ms</i></p>
+            <p class="atk"><b>0x000</b><span>00 00 00 00 00 00 00 00</span><i>0.1 ms</i></p>
+            <p><b>0x0C2</b><span>00 00 5B 92 00 00 FF 11</span><i>0.6 ms</i></p>
+          </div>
+          <p class="can-cap">Illustration: a flood of top-priority frames (ID 0x000) crowding out normal traffic.</p>
+        </div>
+      </article>
+
+      <article class="case" data-case="fids">
+        <div class="case-text">
+          <p class="case-meta"><span class="badge">Project</span>Federated learning · privacy</p>
+          <h3>FIDS-PHE: intrusion detection where the aggregator cannot read the updates</h3>
+          <p class="case-lede">IoT devices train one intrusion-detection model together. Edge aggregators combine the devices' updates under Paillier homomorphic encryption, so they add numbers they cannot read.</p>
+          <p class="chips"><span>Federated learning</span><span>Paillier (2048-bit)</span><span>Differential privacy</span><span>Docker</span><span>NSL-KDD</span></p>
+          <p class="case-links"><a href="#lab" data-open-demo="phe">Try the encryption →</a></p>
+        </div>
+        <div class="case-visual v-dark">
+          <svg class="fed" viewBox="0 0 440 210" role="img" aria-label="Diagram: three devices send encrypted updates to an edge aggregator, which adds them without decrypting and passes one encrypted sum to the server.">
+            <g class="f-dev"><rect x="10" y="14" width="92" height="40" rx="9"/><text x="56" y="39">Device A</text></g>
+            <g class="f-dev"><rect x="10" y="85" width="92" height="40" rx="9"/><text x="56" y="110">Device B</text></g>
+            <g class="f-dev"><rect x="10" y="156" width="92" height="40" rx="9"/><text x="56" y="181">Device C</text></g>
+            <path class="f-wire" d="M102 34C150 34 150 105 196 105M102 105h94M102 176c48 0 48-71 94-71"/>
+            <g class="f-lock"><circle cx="150" cy="56" r="11"/><circle cx="150" cy="105" r="11"/><circle cx="150" cy="154" r="11"/>
+              <path d="M146 55v-3a4 4 0 0 1 8 0v3m-9 0h10v7h-10zM146 104v-3a4 4 0 0 1 8 0v3m-9 0h10v7h-10zM146 153v-3a4 4 0 0 1 8 0v3m-9 0h10v7h-10z"/></g>
+            <g class="f-agg"><rect x="196" y="76" width="104" height="58" rx="12"/><text x="248" y="100">Edge aggregator</text><text x="248" y="118" class="sm">adds ciphertexts</text></g>
+            <path class="f-wire" d="M300 105h28"/>
+            <g class="f-srv"><rect x="328" y="76" width="104" height="58" rx="12"/><text x="380" y="100">Server</text><text x="380" y="118" class="sm">decrypts the sum</text></g>
+          </svg>
+        </div>
+      </article>
+
+      <article class="case" data-case="letters">
+        <div class="case-text">
+          <p class="case-meta"><span class="badge">Project</span>Retrieval-augmented QA · 2025</p>
+          <h3>Ask questions of 5,314 Civil War-era letters</h3>
+          <p class="case-lede">A chatbot for exploring Civil War-era correspondence. It finds letters by meaning instead of keywords, pulls the answer out of the text, and plots where the letters were written on a map.</p>
+          <p class="chips"><span>BGE embeddings</span><span>Cross-encoder re-ranking</span><span>Extractive QA</span><span>Streamlit</span><span>TEI-XML</span></p>
+          <p class="case-links"><a href="https://github.com/mzohaibcc/project.AI.Chat" rel="noopener">Code →</a></p>
+        </div>
+        <div class="case-visual v-dark v-pipe">
+          <ol class="pipe">
+            <li><b>Question</b><span>"How did soldiers describe battle conditions?"</span></li>
+            <li><b>Retrieve</b><span>BGE embeddings over every letter</span></li>
+            <li><b>Re-rank</b><span>cross-encoder keeps the best passages</span></li>
+            <li><b>Answer</b><span>extractive QA, then Gemini writes it up</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="case" data-case="control">
+        <div class="case-text">
+          <p class="case-meta"><span class="badge">Side project</span>Built with Claude Code · 2026</p>
+          <h3>A control room for local AI models, and a model that writes code under supervision</h3>
+          <p class="case-lede">A web dashboard and iPhone app for running open models on my own Mac: load and unload models, chat, benchmark speed, and watch a local model write Swift while a compile-and-test loop checks every attempt.</p>
+          <dl class="pbr">
+            <div><dt>How</dt><dd>I directed the design. Claude Code wrote the dashboard and supervises the local model, which writes the game logic one small task at a time.</dd></div>
+            <div><dt>Result</dt><dd>On the first run 1 of 5 modules passed. After better compiler feedback, a temperature ramp and clearer specs, all 5 pass their checks, with 7 lines fixed by the supervisor in one module.</dd></div>
+          </dl>
+          <p class="chips"><span>llama.cpp</span><span>Ollama</span><span>Python</span><span>SwiftUI</span><span>Agent harness</span><span>PBKDF2 auth</span></p>
+          <p class="case-links"><span class="muted">Code not public yet</span></p>
+        </div>
+        <div class="case-visual v-shot">
+          <a href="img/control-builder.png" aria-label="Open the screenshot at full size"><img src="img/control-builder.png" alt="Screenshot of the dashboard's Builder tab: five game-logic tasks ticked as passing, and a build ledger that logs every attempt by the local model." loading="lazy" width="1600" height="1066"></a>
+        </div>
+      </article>
+
+    </div>
+
+    <h3 class="more-h">More projects</h3>
+    <div class="more">
+      <article><h4>Adversarial evaluation of a RAG system</h4><p>A retrieval-augmented QA system on a local LLM, attacked on purpose with prompt injection, jailbreaks and unsafe tool calls to benchmark its guardrails.</p><p class="chips"><span>LangChain</span><span>LLM security</span></p></article>
+      <article><h4>ML network anomaly detection</h4><p>An intrusion-detection pipeline on NSL-KDD with Random Forest, SVM and KNN, reaching 90% accuracy, compared on precision, recall, F1 and ROC-AUC.</p><p class="chips"><span>scikit-learn</span><span>NSL-KDD</span></p></article>
+      <article><h4>SPEN Lab website</h4><p>The website for the Security and Privacy of Emerging Networks Lab: team, research, publications and service pages. 92 commits.</p><p class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></p><a href="https://github.com/mzohaibcc/spenlab.github.io" rel="noopener">Code →</a></article>
+      <article><h4>Smart facial detection system</h4><p>An AI attendance and campus-security concept. Top 20 semifinalist in the USM Golden Idea Pitch Competition.</p><p class="chips"><span>Computer vision</span><span>Pitch</span></p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section id="lab" class="section alt">
+  <div class="wrap">
+    <div class="head"><p class="kicker"><i></i>02 · Live demos</p><h2>Run my work in your browser</h2><p class="head-sub">These run on real data and real maths, on your device. Nothing is sent anywhere.</p></div>
+
+    <div class="tabs" role="tablist" aria-label="Demos">
+      <button role="tab" id="tab-tox" aria-controls="panel-tox" aria-selected="true">Calibration explorer<small>144 real models</small></button>
+      <button role="tab" id="tab-phe" aria-controls="panel-phe" aria-selected="false" tabindex="-1">Encrypted aggregation<small>Paillier, live</small></button>
+    </div>
+
+    <div class="panel viz-root" role="tabpanel" id="panel-tox" aria-labelledby="tab-tox" tabindex="0">
+      <div class="demo-intro">
+        <h3>Balancing a dataset can quietly break a model's probabilities</h3>
+        <p>Every number here comes from my Tox21 study: 3 assays, 2 kinds of train/test split, 3 seeds, 2 classifiers and 4 balancing methods. Change the filters and both charts update.</p>
+      </div>
+      <div class="filters" id="toxFilters">
+        <div class="f"><span id="f-assay">Assay</span><div class="seg small" role="group" aria-labelledby="f-assay" data-filter="assay"></div></div>
+        <div class="f"><span id="f-split">Test set</span><div class="seg small" role="group" aria-labelledby="f-split" data-filter="split"></div></div>
+        <div class="f"><span id="f-clf">Classifier</span><div class="seg small" role="group" aria-labelledby="f-clf" data-filter="clf"></div></div>
+        <button type="button" class="link-btn" id="toxTableBtn" aria-expanded="false" aria-controls="toxTable">Show as table</button>
+      </div>
+      <div class="charts">
+        <figure class="chart">
+          <figcaption><b>Finding active compounds</b><span>Average precision, mean of 3 seeds. Whiskers show ±1 SD. The vertical line marks no balancing. Higher is better.</span></figcaption>
+          <div id="chartAP" class="plot"></div>
+        </figure>
+        <figure class="chart">
+          <figcaption><b>Trusting the probabilities</b><span>Brier score, mean of 3 seeds. Lower is better.</span></figcaption>
+          <div class="legend" aria-hidden="true"><span><i class="lg raw"></i>Raw model</span><span><i class="lg cal"></i>After calibration</span><span><i class="lg ref"></i>Base-rate guess</span></div>
+          <div id="chartBrier" class="plot"></div>
+        </figure>
+      </div>
+      <p class="takeaway" id="toxTake" aria-live="polite"></p>
+      <div class="table-wrap" id="toxTable" hidden></div>
+      <p class="fine">Tox21 assay activity is an experimental endpoint, not a verdict that a chemical is harmful to people. Three assays and three overlapping seeds: treat differences as directions to test, not settled effects. <a href="https://github.com/mzohaibcc/project606" rel="noopener">Data and code</a>.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-phe" aria-labelledby="tab-phe" tabindex="0" hidden>
+      <div class="demo-intro">
+        <h3>Add numbers you are not allowed to see</h3>
+        <p>This is the idea behind FIDS-PHE. Three devices each encrypt a model update. The aggregator multiplies the ciphertexts, which adds the hidden numbers. Only the server holding the private key can open the total.</p>
+      </div>
+      <div class="phe" id="phe">
+        <div class="phe-col">
+          <p class="phe-step"><b>1</b>Devices encrypt their update</p>
+          <div class="phe-dev" data-i="0"><label for="phe0">Device A</label><input id="phe0" type="range" min="-100" max="100" value="42"><output for="phe0">0.42</output><code>…</code></div>
+          <div class="phe-dev" data-i="1"><label for="phe1">Device B</label><input id="phe1" type="range" min="-100" max="100" value="-17"><output for="phe1">-0.17</output><code>…</code></div>
+          <div class="phe-dev" data-i="2"><label for="phe2">Device C</label><input id="phe2" type="range" min="-100" max="100" value="63"><output for="phe2">0.63</output><code>…</code></div>
+        </div>
+        <div class="phe-col">
+          <p class="phe-step"><b>2</b>Aggregator combines ciphertexts</p>
+          <div class="phe-box"><p class="phe-label">What the aggregator sees</p><code id="pheAgg">…</code><p class="phe-note">It multiplies three ciphertexts. It never holds a key, so the updates stay unreadable.</p></div>
+          <p class="phe-step"><b>3</b>Server decrypts only the total</p>
+          <div class="phe-box out"><p class="phe-label">Decrypted sum</p><p class="phe-sum"><b id="pheSum">0.88</b><span id="pheCheck">matches 0.42 − 0.17 + 0.63</span></p><p class="phe-note" id="pheAvg">Average update: 0.293</p></div>
+        </div>
+      </div>
+      <div class="phe-actions">
+        <button type="button" class="btn small" id="pheKeys">Generate new keys</button>
+        <button type="button" class="btn small" id="pheRand">Randomise updates</button>
+        <span class="fine" id="pheMeta" aria-live="polite"></span>
+      </div>
+      <p class="fine">Real Paillier arithmetic running in your browser. The demo uses 256-bit keys so it stays instant; FIDS-PHE is configured for 2048-bit keys. Values are fixed-point with two decimals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAPERS ============ -->
+<section id="papers" class="section">
+  <div class="wrap">
+    <div class="head"><p class="kicker"><i></i>03 · Publications</p><h2>Papers</h2></div>
     <ol class="pubs">
       <li class="pub">
-        <span class="tag j">Journal</span>
+        <span class="tag j">Journal · 2026</span>
         <div>
           <h3>DyGRAV: Dynamic Grounding and Relational Reasoning for Vision–Language Navigation</h3>
           <p class="authors">M. Zain Chaudhary, <b>M. Zohaib Chaudhary</b>, H. Ahmed, P. Bajgai, R. Abdelfattah, A. Sherif</p>
@@ -119,7 +448,7 @@
         </div>
       </li>
       <li class="pub">
-        <span class="tag c">Conference</span>
+        <span class="tag c">Conference · 2026</span>
         <div>
           <h3>CAN-IDS: Steganography-Based Deep Learning Intrusion Detection System for CAN Networks</h3>
           <p class="authors">I. Sarfo Larbi, <b>M. Zohaib Chaudhary</b>, S. Panday, A. Sherif, R. Abdelfattah, M. Elsersy</p>
@@ -127,7 +456,7 @@
         </div>
       </li>
       <li class="pub">
-        <span class="tag c">Conference</span>
+        <span class="tag c">Conference · 2026</span>
         <div>
           <h3>HealSole: A Smart Insole Platform for Physiological Monitoring and Active Ankle Rehabilitation</h3>
           <p class="authors">M. Zain Chaudhary, <b>M. Zohaib Chaudhary</b>, M. Sabih Ul Hussnain, P. Bajgai, A. Sherif, T. Patton</p>
@@ -135,194 +464,166 @@
         </div>
       </li>
       <li class="pub">
-        <span class="tag p">Preprint</span>
+        <span class="tag p">Preprint · 2025</span>
         <div>
           <h3>Imaging Modalities-Based Classification for Lung Cancer Detection</h3>
           <p class="authors">S. Ahmed, M. Zain Chaudhary, <b>M. Zohaib Chaudhary</b>, M. Abbass, A. Sherif, M. M. R. K. Mamun</p>
-          <p class="venue">arXiv:2509.16254 · Sep 2025</p>
+          <p class="venue">arXiv:2509.16254 · Sep 2025 · a survey of 40 lung-cancer detection studies</p>
           <p class="links"><a href="https://arxiv.org/abs/2509.16254" rel="noopener">arXiv</a></p>
         </div>
       </li>
       <li class="pub">
         <span class="tag m">In preparation</span>
         <div>
-          <h3>A Novel Classification of Authentication Schemes in EV Charging</h3>
-          <p class="authors"><b>M. Zohaib Chaudhary</b> et al. · first author</p>
-          <p class="venue">Review of 53 papers · manuscript in preparation</p>
+          <h3>Novel Classification of Authentication Schemes in Electric Vehicle Charging</h3>
+          <p class="authors"><b>M. Zohaib Chaudhary</b>, H. Ahmed, M. Manzoor, M. H. Ahmad, A. Sherif, M. Elsersy, R. Abdelfattah</p>
+          <p class="venue">First author · a review of 53 papers · manuscript in preparation</p>
         </div>
       </li>
     </ol>
   </div>
 </section>
 
-<section id="projects" class="section">
-  <div class="wrap">
-    <div class="head"><p class="kicker">03 · Projects</p><h2>Selected work</h2></div>
-    <div class="grid g3">
-      <article class="card proj">
-        <h3>DyGRAV navigation system</h3>
-        <p>The code behind the DyGRAV paper. A learned Gumbel-Softmax gate picks among three experts (micro-graph, VER-slice, LLM tools) under a compute budget enforced by dual ascent. Includes R2R / RxR training pipelines and tests.</p>
-        <p class="chips"><span>PyTorch</span><span>Lightning</span><span>OpenCLIP</span><span>VLN</span></p>
-        <a class="more" href="https://github.com/mzohaibcc/final_cvpr" rel="noopener">View repository →</a>
-      </article>
-      <article class="card proj">
-        <h3>Historical letters AI assistant</h3>
-        <p>A chatbot for Civil War-era correspondence: semantic search with BGE embeddings, cross-encoder re-ranking, extractive QA, topic modelling, and interactive maps built from TEI-XML place tags.</p>
-        <p class="chips"><span>RAG</span><span>BGE</span><span>Streamlit</span><span>Gemini</span></p>
-        <a class="more" href="https://github.com/mzohaibcc/project.AI.Chat" rel="noopener">View repository →</a>
-      </article>
-      <article class="card proj">
-        <h3>Toxicity prediction on new scaffolds</h3>
-        <p>Which class-balancing methods find more active compounds on unseen chemical scaffolds without wrecking probability calibration? 144 models on Tox21 across assays, splits, seeds and balancing methods, plus Platt calibration on a held-out partition.</p>
-        <p class="chips"><span>scikit-learn</span><span>SMOTEENN</span><span>Calibration</span><span>Tox21</span></p>
-        <a class="more" href="https://github.com/mzohaibcc/project606" rel="noopener">View repository →</a>
-      </article>
-      <article class="card proj">
-        <h3>EVDC-Lite protocol testbed</h3>
-        <p>A containerised testbed for my dynamic wireless charging authentication protocol, with OAuth 2.0 / OIDC through Keycloak, an Envoy proxy and PostgreSQL. It measures end-to-end authentication latency.</p>
-        <p class="chips"><span>Keycloak</span><span>Envoy</span><span>Docker</span><span>mTLS</span></p>
-        <span class="more muted">Research code · private until publication</span>
-      </article>
-      <article class="card proj">
-        <h3>Federated IDS with homomorphic encryption</h3>
-        <p>FIDS-PHE: federated intrusion detection for IoT with edge aggregators. Paillier partially homomorphic encryption protects model updates, so edges never see raw client parameters.</p>
-        <p class="chips"><span>Federated learning</span><span>Paillier</span><span>Docker</span></p>
-      </article>
-      <article class="card proj">
-        <h3>Adversarial evaluation of a RAG system</h3>
-        <p>A retrieval-augmented QA system on a local LLM, attacked on purpose with prompt injection, jailbreaks and unsafe tool calls, then used to benchmark guardrails.</p>
-        <p class="chips"><span>LangChain</span><span>Ollama</span><span>LLM security</span></p>
-      </article>
-      <article class="card proj">
-        <h3>ML network anomaly detection</h3>
-        <p>Random Forest, SVM and KNN on NSL-KDD, reaching 90% accuracy, evaluated with precision, recall, F1 and ROC-AUC.</p>
-        <p class="chips"><span>scikit-learn</span><span>NSL-KDD</span></p>
-      </article>
-      <article class="card proj">
-        <h3>SPEN Lab website</h3>
-        <p>A responsive website for the Security and Privacy of Emerging Networks Lab, with team, research, publications and service pages.</p>
-        <p class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
-        <a class="more" href="https://github.com/mzohaibcc/spenlab.github.io" rel="noopener">View repository →</a>
-      </article>
-      <article class="card proj">
-        <h3>Smart facial detection system</h3>
-        <p>An AI attendance and campus-security concept, and a Top 20 semifinalist in the USM Golden Idea Pitch Competition.</p>
-        <p class="chips"><span>Computer vision</span><span>Pitch</span></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="experience" class="section alt">
-  <div class="wrap">
-    <div class="head"><p class="kicker">04 · Experience</p><h2>Research, teaching &amp; industry</h2></div>
-    <ol class="timeline">
-      <li>
-        <p class="when">Present</p>
-        <h3>Graduate Research Assistant · SPEN Lab, University of Southern Mississippi</h3>
-        <p>Authentication and security protocols for EV charging infrastructure, advised by Dr. Ahmed Sherif. Protocol design, formal security analysis and containerised benchmarking. Co-author on three 2026 peer-reviewed papers.</p>
-      </li>
-      <li>
-        <p class="when">Summer 2026</p>
-        <h3>Graduate Research Mentor · CRA UR2PhD Program</h3>
-        <p>Mentored undergraduate researchers through a summer computing research project: scoping the problem, reviewing the literature, designing experiments and presenting results. Completed CRA's Graduate Student Mentor Training.</p>
-      </li>
-      <li>
-        <p class="when">Spring 2026</p>
-        <h3>Instructor of Record · CSC 327 Secure Software Development, USM</h3>
-        <p>Sole instructor for 35 students. Designed lectures, assignments, rubrics and exams on race conditions, buffer overflows, static and dynamic analysis, and input validation. Guided 9 project groups from proposal to final deliverable.</p>
-      </li>
-      <li>
-        <p class="when">Aug 2023 – Aug 2024</p>
-        <h3>IBM Z Student Ambassador · IBM</h3>
-        <p>Part-time student ambassador role. Earned IBM Z Xplore and IBM Z Day 2023 Data &amp; AI credentials.</p>
-      </li>
-      <li>
-        <p class="when">Jun – Aug 2023</p>
-        <h3>IT &amp; Network Security Intern · Green Tree Capital</h3>
-        <p>Managed firewall rules, incident-response workflows and security testing for a real-estate private equity firm. Supported the rollout of asset-management software and kept transaction data intact.</p>
-      </li>
-      <li>
-        <p class="when">Apr – Dec 2023</p>
-        <h3>Academic Tutor · Bowers Academic Center, USM</h3>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section id="education" class="section">
-  <div class="wrap">
-    <div class="head"><p class="kicker">05 · Education</p><h2>Education</h2></div>
-    <div class="grid g2">
-      <article class="card edu">
-        <p class="when">Jan 2025 – present</p>
-        <h3>Ph.D., Computer Science</h3>
-        <p class="school">University of Southern Mississippi · GPA 4.0</p>
-        <p>Research: authentication and security protocols for EV charging infrastructure. Coursework: Advanced Algorithms, Secure Software Development, Cryptographic Protocols.</p>
-      </article>
-      <article class="card edu">
-        <p class="when">Aug 2021 – Dec 2024</p>
-        <h3>B.S., Computer Science</h3>
-        <p class="school">University of Southern Mississippi · GPA 3.5</p>
-        <p>President's List, Dean's List (Spring &amp; Fall 2023), Academic Excellence Scholarship, Who's Who at Southern Miss (2024).</p>
-      </article>
-    </div>
-  </div>
-</section>
-
+<!-- ============ SKILLS ============ -->
 <section id="skills" class="section alt">
   <div class="wrap">
-    <div class="head"><p class="kicker">06 · Skills</p><h2>Toolbox</h2></div>
-    <div class="grid g2 skills">
-      <div class="card"><h3>Programming</h3><p class="chips"><span>Python</span><span>C / C++</span><span>C#</span><span>Java</span><span>JavaScript</span><span>Bash</span><span>HTML</span><span>LaTeX</span></p></div>
-      <div class="card"><h3>Machine learning &amp; AI</h3><p class="chips"><span>PyTorch</span><span>scikit-learn</span><span>NumPy</span><span>pandas</span><span>Deep learning</span><span>RAG</span><span>Model evaluation</span><span>Adversarial evaluation</span></p></div>
-      <div class="card"><h3>Security &amp; systems</h3><p class="chips"><span>Protocol design</span><span>Formal analysis</span><span>Scyther</span><span>AVISPA</span><span>OAuth 2.0 / OIDC</span><span>Keycloak</span><span>Envoy</span><span>TLS / mTLS</span><span>Wireshark</span><span>Linux</span><span>Docker</span><span>PostgreSQL</span><span>Git</span><span>Raspberry Pi</span></p></div>
-      <div class="card"><h3>AI tools &amp; research</h3><p class="chips"><span>Claude Code</span><span>LangChain</span><span>Ollama</span><span>LM Studio</span><span>Benchmarking</span><span>Experimental design</span><span>Literature synthesis</span><span>Technical writing</span></p></div>
+    <div class="head"><p class="kicker"><i></i>04 · Skills</p><h2>Skills, and where I used them</h2><p class="head-sub">A list of keywords proves little, so each line points at the work behind it.</p></div>
+    <div class="skills">
+      <div class="skill-group" data-roles="security">
+        <h3>Security &amp; protocols</h3>
+        <dl>
+          <div><dt>Protocol design, formal security analysis</dt><dd>Ph.D. research on EV-charging authentication; EVDC-Lite. Tools: Scyther, AVISPA, Wireshark.</dd></div>
+          <div><dt>OAuth 2.0 / OIDC, Keycloak, Envoy, TLS / mTLS</dt><dd>The EVDC-Lite benchmark testbed.</dd></div>
+          <div><dt>Intrusion detection</dt><dd>CAN-IDS (SEDE 2026), FIDS-PHE, NSL-KDD anomaly detection.</dd></div>
+          <div><dt>Homomorphic encryption, differential privacy</dt><dd>FIDS-PHE: Paillier-encrypted aggregation of model updates.</dd></div>
+          <div><dt>Secure coding</dt><dd>Taught CSC 327: buffer overflows, race conditions, static and dynamic analysis, input validation.</dd></div>
+          <div><dt>Network defence</dt><dd>Green Tree Capital internship: firewall rules, incident response, security testing.</dd></div>
+        </dl>
+      </div>
+      <div class="skill-group" data-roles="ml">
+        <h3>Machine learning &amp; AI</h3>
+        <dl>
+          <div><dt>PyTorch, deep learning</dt><dd>DyGRAV training and evaluation pipelines.</dd></div>
+          <div><dt>scikit-learn, NumPy, pandas</dt><dd>The 144-model Tox21 study; NSL-KDD anomaly detection.</dd></div>
+          <div><dt>Model evaluation and calibration</dt><dd>Paired bootstrap intervals, Platt calibration, scaffold splits (Tox21 study).</dd></div>
+          <div><dt>Retrieval-augmented generation</dt><dd>Historical letters assistant (BGE retrieval, re-ranking); RAG QA with LangChain.</dd></div>
+          <div><dt>LLM red-teaming</dt><dd>Prompt-injection, jailbreak and unsafe-tool-use evaluations; guardrail benchmarking.</dd></div>
+          <div><dt>Local models: llama.cpp, Ollama, LM Studio</dt><dd>My local model control room and coding harness.</dd></div>
+        </dl>
+      </div>
+      <div class="skill-group" data-roles="software">
+        <h3>Software &amp; systems</h3>
+        <dl>
+          <div><dt>Python, C / C++, Java, C#, JavaScript, Bash</dt><dd>Research code, coursework and the projects on this page.</dd></div>
+          <div><dt>Docker, Linux, Git, PostgreSQL</dt><dd>Containerised testbeds; FIDS-PHE deployment files.</dd></div>
+          <div><dt>Testing and CI</dt><dd>DyGRAV repository: tests, pre-commit and a GitHub Actions workflow.</dd></div>
+          <div><dt>Web: HTML, CSS, JavaScript</dt><dd>SPEN Lab website (92 commits).</dd></div>
+          <div><dt>Raspberry Pi</dt><dd>Key-generation benchmarks on a Raspberry Pi 3B+.</dd></div>
+          <div><dt>AI developer tools: Claude Code, LangChain</dt><dd>Prototyping, test generation and supervised agent builds.</dd></div>
+        </dl>
+      </div>
+      <div class="skill-group" data-roles="research">
+        <h3>Research &amp; communication</h3>
+        <dl>
+          <div><dt>Experimental design, benchmarking</dt><dd>Latency benchmarks (P50 / P95) and multi-seed studies.</dd></div>
+          <div><dt>Technical writing, LaTeX</dt><dd>Four papers out, one first-author review in preparation.</dd></div>
+          <div><dt>Literature synthesis</dt><dd>Reviews of 53 EV-charging authentication papers and 40 lung-cancer detection studies.</dd></div>
+          <div><dt>Teaching</dt><dd>Sole instructor for 35 students and 9 project groups.</dd></div>
+          <div><dt>Mentoring</dt><dd>CRA UR2PhD Graduate Research Mentor; academic tutor.</dd></div>
+        </dl>
+      </div>
     </div>
-    <div class="grid g2 below">
-      <div class="card"><h3>Certifications</h3>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="about" class="section">
+  <div class="wrap about">
+    <div>
+      <div class="head"><p class="kicker"><i></i>05 · Experience</p><h2>Research, teaching &amp; industry</h2></div>
+      <ol class="timeline">
+        <li>
+          <p class="when">Jan 2025 – present</p>
+          <h3>Graduate Research Assistant · SPEN Lab, University of Southern Mississippi</h3>
+          <p>Authentication and security protocols for EV charging infrastructure, advised by Dr. Ahmed Sherif. Co-author on three 2026 peer-reviewed papers.</p>
+        </li>
+        <li>
+          <p class="when">Summer 2026</p>
+          <h3>Graduate Research Mentor · CRA UR2PhD Program</h3>
+          <p>Mentored undergraduate researchers through a summer computing research project: scoping the problem, reviewing the literature, designing experiments and presenting results.</p>
+        </li>
+        <li>
+          <p class="when">Spring 2026</p>
+          <h3>Instructor of Record · CSC 327 Secure Software Development, USM</h3>
+          <p>Sole instructor for 35 students. Designed the lectures, assignments, rubrics and exams, and guided 9 project groups from proposal to final deliverable.</p>
+        </li>
+        <li>
+          <p class="when">Aug 2023 – Aug 2024</p>
+          <h3>IBM Z Student Ambassador · IBM</h3>
+          <p>Part-time student ambassador. Earned IBM Z Xplore and IBM Z Day 2023 Data &amp; AI credentials.</p>
+        </li>
+        <li>
+          <p class="when">Jun – Aug 2023</p>
+          <h3>IT &amp; Network Security Intern · Green Tree Capital</h3>
+          <p>Managed firewall rules, incident-response workflows and security testing for a real-estate private equity firm. Supported the rollout of asset-management software.</p>
+        </li>
+        <li>
+          <p class="when">Apr – Dec 2023</p>
+          <h3>Academic Tutor · Bowers Academic Center, USM</h3>
+          <p>Tutored undergraduates in computer science, maths and science courses, with a focus on algorithms, debugging and problem-solving.</p>
+        </li>
+      </ol>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>Education</h3>
+        <div class="edu"><p class="when">Jan 2025 – present</p><h4>Ph.D., Computer Science</h4><p>University of Southern Mississippi · GPA 4.0</p><p class="sm">Coursework: Advanced Algorithms, Secure Software Development, Cryptographic Protocols.</p></div>
+        <div class="edu"><p class="when">Aug 2021 – Dec 2024</p><h4>B.S., Computer Science</h4><p>University of Southern Mississippi · GPA 3.5</p></div>
+      </div>
+      <div class="card">
+        <h3>Honors</h3>
+        <ul class="plain">
+          <li>President's List: 2023, 2024, 2025</li>
+          <li>Dean's List: Spring &amp; Fall 2023</li>
+          <li>Academic Excellence Scholarship</li>
+          <li>Who's Who at Southern Miss, 2024</li>
+          <li>Top 20, USM Golden Idea Pitch Competition</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Certifications</h3>
         <ul class="plain">
           <li>Generative AI: Elevate your Data Engineering Career, IBM (2025)</li>
           <li>Relational Database Administration Essentials, IBM / Coursera (2025)</li>
           <li>Data Integration, Storage &amp; Migration, SkillUp / Coursera (2025)</li>
           <li>IBM Z Xplore: Concepts · IBM Z Day 2023: Data &amp; AI Skills</li>
-          <li>CITI Program: Common Course for USM Graduate Students (2025)</li>
         </ul>
       </div>
-      <div class="card"><h3>Honors</h3>
-        <ul class="plain">
-          <li>President's List: 2023, 2024, 2025</li>
-          <li>Dean's List: Spring &amp; Fall 2023</li>
-          <li>Who's Who at Southern Miss, 2024</li>
-          <li>Top 20 semifinalist, USM Golden Idea Pitch Competition</li>
-          <li>Academic Excellence Scholarship</li>
-        </ul>
-      </div>
-    </div>
+    </aside>
   </div>
 </section>
 
-<section id="contact" class="section contact">
-  <div class="wrap">
-    <div class="card contact-card">
-      <div>
-        <p class="kicker">07 · Contact</p>
-        <h2>Let's talk</h2>
-        <p>I'm looking for Summer 2027 internships in security, ML and AI engineering, or research. Remote or on-site. The quickest way to reach me is email.</p>
-      </div>
-      <div class="cta">
-        <a class="btn primary" href="mailto:w10120702@usm.edu">w10120702@usm.edu</a>
-        <a class="btn" href="https://www.linkedin.com/in/zohaib-chaudhary-984260274" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/mzohaibcc" rel="noopener">GitHub</a>
-      </div>
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact stage">
+  <div class="wrap contact-in">
+    <p class="kicker"><i></i>06 · Contact</p>
+    <h2>Looking for a Summer 2027 intern who can do security <em>and</em> AI?</h2>
+    <p class="contact-sub">I'm open to security, ML / AI engineering and research internships, remote or on-site. Email is the fastest way to reach me.</p>
+    <div class="cta">
+      <a class="btn volt" data-mail href="mailto:w10120702@usm.edu?subject=Summer%202027%20internship">w10120702@usm.edu</a>
+      <button type="button" class="btn ghost" id="copyMail" data-email="w10120702@usm.edu">Copy email</button>
+      <a class="btn ghost" href="Zohaib_Chaudhary_CV.pdf" download>Download CV</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/zohaib-chaudhary-984260274" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/mzohaibcc" rel="noopener">GitHub</a>
     </div>
+    <p class="foot">© <span id="yr">2026</span> Muhammad Zohaib Chaudhary · Hattiesburg, Mississippi · No frameworks, no trackers.</p>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">© <span id="yr">2026</span> Muhammad Zohaib Chaudhary · Hattiesburg, MS</div>
-</footer>
+<div class="tip" id="tip" aria-hidden="true" hidden></div>
 <script src="script.js" defer></script>
+<script src="paillier.js" defer></script>
+<script src="lab.js" defer></script>
 </body>
 </html>
