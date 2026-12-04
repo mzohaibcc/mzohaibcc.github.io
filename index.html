@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script>
   try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -150,11 +150,11 @@
         <div class="case-text">
           <p class="case-meta">Ph.D. research · SPEN Lab</p>
           <h3>Authentication for electric cars that charge while they drive</h3>
-          <p class="case-lede">Wireless charging pads in the road give a car a fraction of a second at each pad. I designed EVDC-Lite, a loss-resilient authentication protocol for that setting, defined against seven security requirements, and built a containerised testbed to measure it.</p>
+          <p class="case-lede">Wireless charging pads in the road give a car a fraction of a second at each pad. I designed EVDC-Lite, a loss-resilient authentication protocol for that setting, defined against seven security requirements, and built a containerised testbed to measure it. Separately, I developed a Chebyshev chaotic-map scheme for generating keys.</p>
           <dl class="nums">
-            <div><dt>125 ms</dt><dd>median, end to end</dd></div>
-            <div><dt>131 ms</dt><dd>95th percentile</dd></div>
-            <div><dt>0.25 ms</dt><dd>to generate 800 keys (Apple M4)</dd></div>
+            <div><dt>125 ms</dt><dd>EVDC-Lite median (P50) on the testbed</dd></div>
+            <div><dt>131 ms</dt><dd>95th percentile (P95)</dd></div>
+            <div><dt>0.25 ms</dt><dd>800 keys with the Chebyshev scheme, Apple M4</dd></div>
           </dl>
           <p class="stack">Protocol design · OAuth 2.0 / OIDC · Keycloak · Envoy · mTLS · Docker · Raspberry Pi</p>
         </div>
@@ -586,8 +586,8 @@
 <footer class="foot"><div class="wrap">© <span id="yr">2026</span> Muhammad Zohaib Chaudhary · Hattiesburg, Mississippi</div></footer>
 
 <div class="tip" id="tip" aria-hidden="true" hidden></div>
-<script src="script.js" defer></script>
-<script src="paillier.js" defer></script>
-<script src="lab.js" defer></script>
+<script src="script.js?v=3" defer></script>
+<script src="paillier.js?v=3" defer></script>
+<script src="lab.js?v=3" defer></script>
 </body>
 </html>
