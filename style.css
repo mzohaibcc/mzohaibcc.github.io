@@ -103,7 +103,7 @@ b { font-weight: 600; }
 h1 { font-size: clamp(50px, 9vw, 104px); font-weight: 700; letter-spacing: -.045em; line-height: 1; margin-top: 22px; }
 .lead { font-size: clamp(20px, 2.3vw, 27px); line-height: 1.38; letter-spacing: -.018em; color: var(--ink-2); max-width: 30em; margin: 26px auto 0; text-wrap: balance; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; margin-top: 36px; }
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 96px auto 0; max-width: 880px; border-top: 1px solid var(--line); }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); margin: 96px auto 0; max-width: 600px; border-top: 1px solid var(--line); }
 .facts div { padding: 34px 16px 0; }
 .facts dt { font-size: clamp(34px, 4.6vw, 52px); font-weight: 650; letter-spacing: -.04em; line-height: 1; }
 .facts dd { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
