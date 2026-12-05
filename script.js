@@ -117,27 +117,35 @@
   /* ---------- role selector ---------- */
   (function roles() {
     var cases = $("#cases"); if (!cases) return;
-    var DEFAULT = ["ev", "rag", "dygrav", "tox", "letters", "canids", "fids", "control"];
+    var DEFAULT = ["ev", "rag", "dygrav", "tox"];                                    // full tiles
+    var ALSO = ["letters", "canids", "fids", "control", "anomaly", "spen", "face"];  // one-line rows
     var RELEVANT = {
       all: [],
-      security: ["ev", "canids", "fids", "rag"],
-      ml: ["rag", "letters", "dygrav", "tox"],
+      security: ["ev", "rag", "canids", "fids"],
+      ml: ["rag", "dygrav", "tox", "letters"],
       research: ["dygrav", "ev", "tox", "canids"],
-      software: ["control", "dygrav", "letters", "fids"]
+      software: ["dygrav", "ev", "control", "spen"]
     };
     var skillRows = $("#skillRows"), skillOrder = skillRows ? $$(".row", skillRows) : [];
     var LABEL = { security: "security", ml: "ML / AI", research: "research", software: "software" };
-    var buttons = $$(".fit .seg button"), byId = {};
+    var buttons = $$(".fit .seg button"), byId = {}, also = $("#also"), alsoById = {};
     $$(".case", cases).forEach(function (c) { byId[c.dataset.case] = c; });
+    if (also) $$("li", also).forEach(function (li) { alsoById[li.dataset.also] = li; });
 
     function apply(role, push) {
       if (!RELEVANT[role]) role = "all";
       var rel = RELEVANT[role];
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.role === role); });
       $$(".pitch").forEach(function (p) { p.hidden = p.dataset.pitch !== role; });
-      rel.concat(DEFAULT.filter(function (id) { return rel.indexOf(id) < 0; })).forEach(function (id) { cases.appendChild(byId[id]); });
+      // relevant items first, the rest keep their usual order
+      var order = function (base) {
+        return rel.filter(function (id) { return base.indexOf(id) >= 0; }).concat(base.filter(function (id) { return rel.indexOf(id) < 0; }));
+      };
+      order(DEFAULT).forEach(function (id) { cases.appendChild(byId[id]); });
+      if (also) order(ALSO).forEach(function (id) { if (alsoById[id]) also.appendChild(alsoById[id]); });
       $$(".rel").forEach(function (n) { n.remove(); });
       rel.forEach(function (id) {
+        if (!byId[id]) return;
         var tag = document.createElement("span"); tag.className = "rel"; tag.textContent = "Relevant";
         $(".case-meta", byId[id]).appendChild(tag);
       });

@@ -168,8 +168,6 @@ svg.dia { display: block; width: 100%; height: auto; }
 .dia .n rect { fill: var(--bg); stroke: var(--line-2); stroke-width: 1; transition: fill .3s, stroke .3s; }
 .dia .n.hi rect { stroke: var(--ink); stroke-width: 1.5; }
 .dia .w { stroke: var(--line-2); stroke-width: 1.5; fill: none; transition: stroke .3s; }
-.dia .lock circle { fill: var(--bg); stroke: var(--accent); stroke-width: 1.3; }
-.dia .lock path { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-linejoin: round; }
 .g-gate path { fill: var(--ink); }
 .dia .g-gate text { fill: var(--bg); font-weight: 600; }
 .dia .g-exp.on rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
@@ -186,14 +184,6 @@ svg.dia { display: block; width: 100%; height: auto; }
 .can-rows .atk { background: var(--bad-soft); box-shadow: inset 3px 0 0 var(--bad); }
 .can-rows .atk b { color: var(--bad); }
 .can-rows .tagged::after { content: attr(data-tag); position: absolute; right: 70px; top: 7px; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--bad); }
-
-.pipe { list-style: none; margin: 0; padding: 0; counter-reset: s; }
-.pipe li { position: relative; padding: 0 0 20px 42px; counter-increment: s; }
-.pipe li:last-child { padding-bottom: 0; }
-.pipe li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg); font-size: 12.5px; font-weight: 600; }
-.pipe li:not(:last-child)::after { content: ""; position: absolute; left: 12.5px; top: 31px; bottom: 5px; width: 1px; background: var(--line-2); }
-.pipe b { display: block; font-size: 16px; font-weight: 600; }
-.pipe span { font-size: 14px; color: var(--muted); }
 
 .units-head { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 18px; }
 .units-head p { font-size: 14px; color: var(--muted); }
@@ -213,9 +203,8 @@ svg.dia { display: block; width: 100%; height: auto; }
 .k-bad { background: var(--series-2); } .k-ok { background: var(--unit-ok); }
 .can-cap { font: 400 12.5px/1.45 var(--f); letter-spacing: -.005em; color: var(--muted); padding: 10px 10px 4px; }
 
-.v-shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shot); }
-
-.also { list-style: none; margin: 56px 0 0; padding: 0; }
+.also-h { margin: 80px 0 0; font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
+.also { list-style: none; margin: 20px 0 0; padding: 0; }
 .also li { display: grid; grid-template-columns: 280px 1fr auto; gap: 8px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); font-size: 16px; }
 .also li:last-child { border-bottom: 1px solid var(--line); }
 .also span { color: var(--muted); }

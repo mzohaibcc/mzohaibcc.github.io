@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>
   try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -123,7 +123,7 @@
         <li><b>Three peer-reviewed papers in 2026</b>: DyGRAV (journal), CAN-IDS and HealSole (conferences), plus an arXiv preprint.</li>
         <li><b>Careful with evidence</b>: paired bootstrap intervals, held-out calibration sets, and limits stated plainly.</li>
         <li><b>Graduate Research Mentor</b> in CRA's UR2PhD program.</li>
-        <li><b>Instructor of record</b> for CSC 327 Secure Software Development.</li>
+        <li><b>Instructor of record</b> for CSC 327 Secure Software Development, every semester since Fall 2025.</li>
       </ul>
     </div>
     <div class="pitch" data-pitch="software" hidden>
@@ -239,87 +239,17 @@
         </div>
       </article>
 
-      <article class="case" data-case="letters">
-        <div class="case-text">
-          <p class="case-meta">Project · Retrieval-augmented QA</p>
-          <h3>Ask questions of 5,314 Civil War-era letters</h3>
-          <p class="case-lede">A chatbot for exploring historical correspondence. It finds letters by meaning instead of keywords, pulls the answer out of the text, and maps where the letters were written.</p>
-          <p class="stack">sentence-transformers (BGE) · Hugging Face Transformers · Gemini API · spaCy · Streamlit</p>
-          <p class="case-links"><a class="more" href="https://github.com/mzohaibcc/project.AI.Chat" rel="noopener">Code</a></p>
-        </div>
-        <div class="case-visual">
-          <ol class="pipe">
-            <li><b>Question</b><span>"How did soldiers describe battle conditions?"</span></li>
-            <li><b>Retrieve</b><span>BGE embeddings over every letter</span></li>
-            <li><b>Re-rank</b><span>a cross-encoder keeps the best passages</span></li>
-            <li><b>Answer</b><span>extractive QA, then Gemini writes it up</span></li>
-          </ol>
-        </div>
-      </article>
-
-      <article class="case" data-case="canids">
-        <div class="case-text">
-          <p class="case-meta">Conference paper · SEDE 2026 (Springer)</p>
-          <h3>CAN-IDS: spotting attacks on a car's internal network</h3>
-          <p class="case-lede">A car's CAN bus has no built-in authentication, so any device on it can send any message. CAN-IDS is a steganography-based deep-learning intrusion detection system for CAN networks.</p>
-          <p class="stack">Deep learning · Intrusion detection · Automotive security</p>
-          <p class="case-links"><a class="more" href="#lab" data-open-demo="can">See the attacks</a><a class="more" href="#papers">Citation</a></p>
-        </div>
-        <div class="case-visual v-can" aria-hidden="true">
-          <div class="can-head"><span>ID</span><span>DATA</span><span>Δt</span></div>
-          <div class="can-rows">
-            <p><b>0x1A4</b><span>3F 00 A2 10 00 7C 00 01</span><i>0.7 ms</i></p>
-            <p><b>0x0C2</b><span>00 00 5B 91 00 00 FF 10</span><i>0.6 ms</i></p>
-            <p class="atk"><b>0x000</b><span>00 00 00 00 00 00 00 00</span><i>0.1 ms</i></p>
-            <p class="atk"><b>0x000</b><span>00 00 00 00 00 00 00 00</span><i>0.1 ms</i></p>
-            <p><b>0x1F5</b><span>80 14 00 00 2E 00 00 9A</span><i>0.8 ms</i></p>
-            <p class="atk"><b>0x000</b><span>00 00 00 00 00 00 00 00</span><i>0.1 ms</i></p>
-          </div>
-          <p class="can-cap">Illustration: a flood of top-priority frames crowding out normal traffic.</p>
-        </div>
-      </article>
-
-      <article class="case" data-case="fids">
-        <div class="case-text">
-          <p class="case-meta">Project · Federated learning and privacy</p>
-          <h3>FIDS-PHE: intrusion detection where the aggregator cannot read the updates</h3>
-          <p class="case-lede">IoT devices train one intrusion-detection model together. Aggregators combine the devices' updates under Paillier homomorphic encryption, so they add numbers they cannot read.</p>
-          <p class="stack">Flower · PyTorch · TensorFlow Privacy · Paillier (2048-bit) · Docker</p>
-          <p class="case-links"><a class="more" href="#lab" data-open-demo="phe">Try the encryption</a></p>
-        </div>
-        <div class="case-visual">
-          <svg class="dia" viewBox="0 0 440 196" role="img" aria-label="Diagram: three devices send encrypted updates to an aggregator, which adds them without decrypting and passes one encrypted sum to the server.">
-            <g class="n"><rect x="6" y="10" width="92" height="38" rx="12"/><text x="52" y="34">Device A</text></g>
-            <g class="n"><rect x="6" y="79" width="92" height="38" rx="12"/><text x="52" y="103">Device B</text></g>
-            <g class="n"><rect x="6" y="148" width="92" height="38" rx="12"/><text x="52" y="172">Device C</text></g>
-            <path class="w" d="M98 29C146 29 146 98 194 98M98 98h96M98 167c48 0 48-69 96-69"/>
-            <g class="lock"><circle cx="146" cy="52" r="11"/><circle cx="146" cy="98" r="11"/><circle cx="146" cy="144" r="11"/>
-              <path d="M142 51v-3a4 4 0 0 1 8 0v3m-9 0h10v7h-10zM142 97v-3a4 4 0 0 1 8 0v3m-9 0h10v7h-10zM142 143v-3a4 4 0 0 1 8 0v3m-9 0h10v7h-10z"/></g>
-            <g class="n hi"><rect x="194" y="68" width="108" height="60" rx="14"/><text x="248" y="94">Aggregator</text><text x="248" y="112" class="sm">adds ciphertexts</text></g>
-            <path class="w" d="M302 98h26"/>
-            <g class="n"><rect x="328" y="68" width="106" height="60" rx="14"/><text x="381" y="94">Server</text><text x="381" y="112" class="sm">decrypts the sum</text></g>
-          </svg>
-        </div>
-      </article>
-
-      <article class="case" data-case="control">
-        <div class="case-text">
-          <p class="case-meta">Side project · Built with Claude Code</p>
-          <h3>A control room for local AI models</h3>
-          <p class="case-lede">A web dashboard and iPhone app for running open models on my own Mac: load models, chat, benchmark speed, and watch a local model write Swift while a compile-and-test loop checks every attempt. I directed the design; Claude Code wrote the dashboard and supervises the local model.</p>
-          <p class="stack">llama.cpp · Ollama · Python · SwiftUI · Agent harness</p>
-        </div>
-        <div class="case-visual v-shot">
-          <a href="img/control-builder.png" aria-label="Open the screenshot at full size"><img src="img/control-builder.png" alt="Screenshot of the dashboard's Builder tab: five game-logic tasks ticked as passing, and a build ledger that logs every attempt by the local model." loading="lazy" width="1600" height="1066"></a>
-        </div>
-      </article>
-
     </div>
 
-    <ul class="also">
-      <li><b>ML network anomaly detection</b><span>Random Forest, SVM and KNN on NSL-KDD, reaching 90% accuracy.</span></li>
-      <li><b>SPEN Lab website</b><span>The lab's website, built over 92 commits.</span><a class="more" href="https://github.com/mzohaibcc/spenlab.github.io" rel="noopener">Code</a></li>
-      <li><b>Smart facial detection system</b><span>Top 20 semifinalist, USM Golden Idea Pitch Competition.</span></li>
+    <h3 class="also-h">More projects</h3>
+    <ul class="also" id="also">
+      <li data-also="letters"><b>Historical letters Q&amp;A assistant</b><span>Retrieval-augmented question answering over 5,314 Civil War-era letters, with BGE embeddings, re-ranking and Gemini.</span><a class="more" href="https://github.com/mzohaibcc/project.AI.Chat" rel="noopener">Code</a></li>
+      <li data-also="canids"><b>CAN-IDS</b><span>Steganography-based deep-learning intrusion detection for a car's CAN network. Conference paper, SEDE 2026.</span><a class="more" href="#lab" data-open-demo="can">See the attacks</a></li>
+      <li data-also="fids"><b>FIDS-PHE</b><span>Federated intrusion detection for IoT devices, with model updates combined under Paillier homomorphic encryption.</span><a class="more" href="#lab" data-open-demo="phe">Try the encryption</a></li>
+      <li data-also="control"><b>Local AI control room</b><span>A web dashboard and iPhone app for running open models on my own Mac. Built with Claude Code.</span><a class="more" href="img/control-builder.png">Screenshot</a></li>
+      <li data-also="anomaly"><b>ML network anomaly detection</b><span>Random Forest, SVM and KNN on NSL-KDD, reaching 90% accuracy.</span></li>
+      <li data-also="spen"><b>SPEN Lab website</b><span>The lab's website, built over 92 commits.</span><a class="more" href="https://github.com/mzohaibcc/spenlab.github.io" rel="noopener">Code</a></li>
+      <li data-also="face"><b>Smart facial detection system</b><span>Top 20 semifinalist, USM Golden Idea Pitch Competition.</span></li>
     </ul>
   </div>
 </section>
@@ -447,7 +377,7 @@
         <h3>Security</h3>
         <div>
           <p class="skill-list"><b>Authentication protocol design</b><b>Intrusion detection</b><b>Secure coding</b><span>Formal analysis (Scyther, AVISPA)</span><span>OAuth 2.0 / OIDC (Keycloak)</span><span>TLS / mTLS</span><span>Envoy</span><span>Homomorphic encryption (Paillier)</span><span>Differential privacy</span><span>Wireshark</span><span>Firewalls and incident response</span></p>
-          <p class="used">Used in my Ph.D. research, CAN-IDS, FIDS-PHE, the course I taught and my security internship.</p>
+          <p class="used">Used in my Ph.D. research, CAN-IDS, FIDS-PHE, the course I teach and my security internship.</p>
         </div>
       </div>
       <div class="row" data-roles="software">
@@ -461,7 +391,7 @@
         <h3>Research &amp; teaching</h3>
         <div>
           <p class="skill-list"><b>Experimental design</b><b>Benchmarking</b><b>Technical writing</b><span>Peer-reviewed publishing</span><span>University teaching</span><span>Research mentoring</span></p>
-          <p class="used">Used in my published papers, the university course I taught and CRA research mentoring.</p>
+          <p class="used">Used in my published papers, the university course I teach and CRA research mentoring.</p>
         </div>
       </div>
     </div>
@@ -527,12 +457,12 @@
         <div><h3>Graduate Research Assistant</h3><p class="org">SPEN Lab, University of Southern Mississippi</p><p>Authentication and security protocols for EV charging infrastructure, advised by Dr. Ahmed Sherif. Co-author on three peer-reviewed papers in 2026.</p></div>
       </li>
       <li class="row">
-        <p class="when">Summer 2026</p>
-        <div><h3>Graduate Research Mentor</h3><p class="org">CRA UR2PhD Program</p><p>Mentored undergraduate researchers through a summer computing research project, from scoping the problem to presenting results.</p></div>
+        <p class="when">Fall 2025 – present</p>
+        <div><h3>Instructor of Record, CSC 327 Secure Software Development</h3><p class="org">University of Southern Mississippi</p><p>Sole instructor every semester since Fall 2025. I design the lectures, assignments and exams, and guide student project groups from proposal to final deliverable.</p></div>
       </li>
       <li class="row">
-        <p class="when">Spring 2026</p>
-        <div><h3>Instructor of Record, CSC 327 Secure Software Development</h3><p class="org">University of Southern Mississippi</p><p>Sole instructor for 35 students. Designed the lectures, assignments and exams, and guided 9 project groups from proposal to final deliverable.</p></div>
+        <p class="when">Summer 2026</p>
+        <div><h3>Graduate Research Mentor</h3><p class="org">CRA UR2PhD Program</p><p>Mentored undergraduate researchers through a summer computing research project, from scoping the problem to presenting results.</p></div>
       </li>
       <li class="row">
         <p class="when">Aug 2023 – Aug 2024</p>
@@ -585,7 +515,7 @@
 <footer class="foot"><div class="wrap">© <span id="yr">2026</span> Muhammad Zohaib Chaudhary · Hattiesburg, Mississippi</div></footer>
 
 <div class="tip" id="tip" aria-hidden="true" hidden></div>
-<script src="script.js?v=3" defer></script>
+<script src="script.js?v=6" defer></script>
 <script src="paillier.js?v=3" defer></script>
 <script src="lab.js?v=3" defer></script>
 </body>
