@@ -368,7 +368,7 @@ svg.dia { display: block; width: 100%; height: auto; }
   .tabs button { font-size: 16px; padding: 8px 0 6px; margin-bottom: 0; }
   .nums { gap: 14px 22px; }
   .nums dt { font-size: 22px; }
-  .u-row { grid-template-columns: 78px 1fr 38px; gap: 8px; }
+  .u-row { grid-template-columns: 92px 1fr 38px; gap: 8px; }
   .u-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .phe-dev { grid-template-columns: 70px 1fr 48px; }
   .can-head, .can-rows p { grid-template-columns: 48px 1fr 46px; gap: 8px; padding: 8px 6px; font-size: 11px; }
